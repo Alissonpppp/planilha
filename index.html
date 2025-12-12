@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro - CONFUSÃO 2024</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            overflow: hidden; /* Esconde barra de rolagem do body */
+        }
+
+        /* Simulação da Barra do Excel */
+        .excel-header {
+            background-color: #217346;
+            color: white;
+            padding: 8px 15px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .excel-menu {
+            background-color: #f3f2f1;
+            border-bottom: 1px solid #e1dfdd;
+            padding: 10px;
+            font-size: 11px;
+            color: #333;
+            display: flex;
+            gap: 15px;
+        }
+        .formula-bar {
+            background-color: white;
+            padding: 5px;
+            border-bottom: 1px solid #e1dfdd;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+        }
+        .fx-icon {
+            color: #666;
+            padding: 0 10px;
+            font-style: italic;
+            font-weight: bold;
+            border-right: 1px solid #e1dfdd;
+            margin-right: 10px;
+        }
+
+        /* A Tabela do Caos */
+        .spreadsheet-container {
+            width: 100vw;
+            height: 85vh;
+            overflow: scroll;
+            background: white;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 200%; /* Força rolagem horizontal para parecer bagunçado */
+        }
+
+        th, td {
+            border: 1px solid #d4d4d4;
+            padding: 4px 8px;
+            font-size: 10px; /* Letra pequena para incomodar */
+            white-space: nowrap;
+            font-family: Arial, sans-serif;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #666;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 2px solid #d4d4d4;
+        }
+
+        /* Estilização para parecer "bagunça" */
+        .negative { color: red; }
+        .warning { background-color: #fff3cd; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .small-col { width: 30px; }
+        .wide-col { width: 300px; }
+        
+        /* Linhas e Colunas Headers */
+        .row-header {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            text-align: center;
+            width: 40px;
+            color: #666;
+        }
+
+        /* Cursor de Excel */
+        td:hover {
+            border: 2px solid #217346;
+            cursor: cell;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topo Fake -->
+    <div class="excel-header">
+        <span>Autosalvar: DESLIGADO</span>
+        <span>Pasta1 - Excel (Produto Não Licenciado)</span>
+    </div>
+    <div class="excel-menu">
+        <span>Arquivo</span> <span>Página Inicial</span> <span>Inserir</span> <span>Layout</span> <span>Fórmulas</span> <span>Dados</span> <span>Revisão</span> <span>Exibir</span>
+    </div>
+    <div class="formula-bar">
+        <span class="fx-icon">fx</span>
+        <span style="font-family: monospace;">=SE(ERRO;PROCV(A23;Planilha2!B:B;2;0);"ERR")</span>
+    </div>
+
+    <div class="spreadsheet-container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="row-header"></th>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>C</th>
+                    <th>D</th>
+                    <th>E</th>
+                    <th>F</th>
+                    <th>G</th>
+                    <th>H</th>
+                    <th>I</th>
+                    <th>J</th>
+                    <th>K</th>
+                    <th>L</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <!-- Gerado via JS para criar volume -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const descriptions = [
+            "COMPRA MERCADO EXTRA", "UBER *VIAGEM", "PAGAMENTO CONDOMINIO REF 05/24", 
+            "RECARGA CELULAR TIM", "IFOOD *LANCHE", "SAQUE BANCO 24H", 
+            "TRANSF PIX JOSÉ", "NETFLIX.COM", "AMAZON PRIME", "POSTO IPIRANGA GASOLINA",
+            "FARMACIA DROGASIL", "PAGTO BOLETO BANCO", "ESTORNO COMPRA", "CREDITO SALARIO"
+        ];
+        
+        const categories = ["Alimentação", "Transporte", "Moradia", "Lazer", "Saúde", "Outros", "ERRO_REF", "#N/A"];
+        const statusList = ["Pago", "Pendente", "Atrasado", "Verificar", "???"];
+
+        const tbody = document.getElementById('table-body');
+
+        // Gerar 100 linhas de caos
+        for (let i = 1; i <= 100; i++) {
+            const tr = document.createElement('tr');
+            
+            // Row Number
+            const tdNum = document.createElement('td');
+            tdNum.className = 'row-header';
+            tdNum.innerText = i;
+            tr.appendChild(tdNum);
+
+            // Data Generation
+            const date = `0${Math.floor(Math.random() * 9) + 1}/0${Math.floor(Math.random() * 9) + 1}/2024`;
+            const desc = descriptions[Math.floor(Math.random() * descriptions.length)];
+            const value = (Math.random() * 1000).toFixed(2);
+            const isNegative = Math.random() > 0.3;
+            const cat = categories[Math.floor(Math.random() * categories.length)];
+            const status = statusList[Math.floor(Math.random() * statusList.length)];
+
+            // Cells A-L (Columns)
+            const cells = [
+                date, // A
+                desc.toUpperCase(), // B
+                isNegative ? `- R$ ${value}` : `R$ ${value}`, // C
+                cat, // D
+                Math.floor(Math.random() * 999999), // E (Code)
+                status, // F
+                "BR", // G
+                "CC", // H
+                "100293-X", // I
+                isNegative ? "DÉBITO" : "CRÉDITO", // J
+                "#REF!", // K (Erro visual)
+                "Ver nota fiscal manual..." // L
+            ];
+
+            cells.forEach((cellData, index) => {
+                const td = document.createElement('td');
+                td.innerText = cellData;
+
+                // Adicionar caos visual
+                if (index === 2 && isNegative) td.className = 'negative'; // Valor negativo vermelho
+                if (cellData === "#N/A" || cellData === "#REF!") td.className = 'error'; // Erro
+                if (status === "Atrasado") td.style.backgroundColor = "#ffffcc";
+                if (index === 1) td.style.width = "250px"; // Descrição larga
+
+                tr.appendChild(td);
+            });
+
+            tbody.appendChild(tr);
+        }
+    </script>
+</body>
+</html>
